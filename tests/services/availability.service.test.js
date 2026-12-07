@@ -61,13 +61,11 @@ describe("AvailabilityService - Tests Unitaires", () => {
     jest
       .spyOn(Remorque, "findById")
       .mockResolvedValue({ _id: "trailer123", statut: "disponible" });
-    jest
-      .spyOn(User, "findById")
-      .mockResolvedValue({
-        _id: "driver123",
-        role: "chauffeur",
-        statue: "actif",
-      });
+    jest.spyOn(User, "findById").mockResolvedValue({
+      _id: "driver123",
+      role: "chauffeur",
+      statue: "actif",
+    });
 
     jest.spyOn(Trajet, "exists").mockResolvedValue({ _id: "autreTrajet123" });
 
@@ -83,13 +81,11 @@ describe("AvailabilityService - Tests Unitaires", () => {
     jest
       .spyOn(Remorque, "findById")
       .mockResolvedValue({ _id: "trailer123", statut: "disponible" });
-    jest
-      .spyOn(User, "findById")
-      .mockResolvedValue({
-        _id: "driver123",
-        role: "chauffeur",
-        statue: "actif",
-      });
+    jest.spyOn(User, "findById").mockResolvedValue({
+      _id: "driver123",
+      role: "chauffeur",
+      statue: "actif",
+    });
 
     jest.spyOn(Trajet, "exists").mockResolvedValue(null);
 

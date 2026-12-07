@@ -2,11 +2,12 @@ const jwt = require("jsonwebtoken");
 
 require("dotenv").config();
 
-const generateToken = (userId,userRole) => {
+const generateToken = (userId,userRole,userFName,userLName) => {
   const token = jwt.sign(
     {
       userId : userId,
-      userRole : userRole
+      userRole : userRole,
+      userFullName : userFName+" "+userLName
     },
     process.env.JWT_SECRET,
     {

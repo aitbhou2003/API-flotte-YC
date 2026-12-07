@@ -44,7 +44,7 @@ router.patch(
   Trajet.terminer,
 );
 
-router.get("/trajets/:id", verify.verifyToken, verify.isAdmin, Trajet.show);
+router.get("/trajets/:id", verify.verifyToken, Trajet.show);
 
 router.put(
   "/trajets/:id",
@@ -60,7 +60,5 @@ router.delete(
   verify.isAdmin,
   Trajet.destroy,
 );
-
-
 
 module.exports = { router };

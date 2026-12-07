@@ -29,6 +29,7 @@ exports.store = async (req, res) => {
     res.status(201).json({
       success :true,
       message : "user created with succes",
+      user : user
 
     })
   } catch (error) {
@@ -65,12 +66,13 @@ exports.login = async (req, res) => {
 
       });
     }
-    const token = generateToken(user._id, user.role);
+    const token = generateToken(user._id, user.role,user.firstName,user.lastName);
 
     return res.status(200).json({
       success: true,
-      login: "login succesfully",
-      token : token
+      message: "login succesfully",
+      token : token,
+      user : user
     });
   } catch (error) {
     return res.status(500).json({
@@ -166,6 +168,21 @@ exports.activer = async (req, res) => {
     });
   } catch (error) {
     console.error("activer error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
+  }
+};
+
+exports.index = async (req, res) => {
+  try {
+    const users = await User.find().select("-password");
+    return res.status(200).json({
+      success: true,
+      users,
+    });
+  } catch (error) {
     return res.status(500).json({
       success: false,
       message: "Internal server error",

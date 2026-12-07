@@ -113,4 +113,4 @@ describe("tester la fonction checkTruckMaintenance", () => {
     expect(result.maintenanceRequired).toBe(true);
   });
 
-});
+});   
